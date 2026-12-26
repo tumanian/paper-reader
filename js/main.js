@@ -14,7 +14,7 @@ import { initTouchNotice } from './touch-notice.js';
 // Initialize Vercel Web Analytics per the "Other" framework quickstart
 // (https://vercel.com/docs/analytics/quickstart?framework=other): import the
 // module and call inject() once, client-side only. This is a zero-build static
-// site, so the module is loaded from a CDN (like pdf.js / Readability / DOMPurify)
+// site, so the module is loaded from a CDN (like Readability / DOMPurify)
 // rather than a bare specifier that would need a bundler or node_modules.
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   import('https://cdn.jsdelivr.net/npm/@vercel/analytics@2.0.1/dist/index.mjs').then(({ inject }) => {
@@ -24,8 +24,10 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   });
 }
 
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+// Self-hosted, same version as the pdf.min.js tag in index.html (they must match).
+// pdf.js remembers a failed worker load until the page reloads, so one dropped
+// CDN request used to break every PDF for the rest of the session.
+pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs-3.11.174/pdf.worker.min.js';
 
 // This is the entry/wiring module: it imports every feature module, injects the
 // cross-module dependencies each one needs via its set*Hooks() setter (kept as
